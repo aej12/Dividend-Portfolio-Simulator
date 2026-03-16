@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>배당 포트폴리오 시뮬레이터</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <section class="card">
+            <h1>💰 배당 포트폴리오 시뮬레이터</h1>
+            
+            <div class="input-group">
+                <label>현재 주가 (원)</label>
+                <input type="number" id="current-price" placeholder="예: 50000">
+            </div>
+            <div class="input-group">
+                <label>주당 배당금 (연간/원)</label>
+                <input type="number" id="div-per-share" placeholder="예: 2500">
+            </div>
+            <div class="input-group">
+                <label>현재 보유 주식 수 (주)</label>
+                <input type="number" id="current-shares" value="0">
+            </div>
+            <div class="input-group highlight-input">
+                <label>추가 투자 예정 금액 (원)</label>
+                <input type="number" id="add-investment" placeholder="예: 100000000" value="0">
+                <p class="info-text">추가로 1억 원 등을 투자했을 때의 변화를 확인하세요.</p>
+            </div>
+            
+            <button onclick="calculate()" class="main-btn">시뮬레이션 결과 보기</button>
+        </section>
+
+        <section id="result-section" class="hidden">
+            <div class="card result-card">
+                <h3>미래 배당 포트폴리오 요약</h3>
+                <div class="res-item">
+                    <span>총 예상 보유 주식</span>
+                    <span id="total-shares" class="val">0주</span>
+                </div>
+                <div class="res-item">
+                    <span>예상 연간 배당금(세전)</span>
+                    <span id="annual-div" class="val-orange">0원</span>
+                </div>
+                <div class="res-item">
+                    <span>예상 월평균 수령액</span>
+                    <span id="monthly-div" class="val-big">월 0원</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>배당 수익률 분석</h3>
+                <canvas id="yieldChart"></canvas>
+            </div>
+
+            <p class="partners-copy">쿠팡 파트너스 활동의 일환으로 소정의 수수료가 발생할 수 있습니다.</p>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
